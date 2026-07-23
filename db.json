@@ -1,0 +1,61 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@gmail.com",
+      "password": "123456",
+      "phone": "+1234567890",
+      "role": "patient",
+      "createdAt": "2024-01-15T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@gmail.com",
+      "password": "password123",
+      "phone": "+1234567891",
+      "role": "patient",
+      "createdAt": "2024-01-16T14:20:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Dr. Michael Brown",
+      "email": "doctor@cliniccare.com",
+      "password": "doctor123",
+      "phone": "+1234567892",
+      "role": "doctor",
+      "createdAt": "2024-01-10T09:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Idris Olutola",
+      "email": "idrisolutola@gmail.com",
+      "password": "123456",
+      "phone": "+1234567893",
+      "role": "patient",
+      "createdAt": "2024-01-20T08:15:00.000Z"
+    },
+    {
+      "name": "Idris Olutola",
+      "email": "ymoshood868@gmail.com",
+      "phone": "1234567890",
+      "password": "olutola",
+      "role": "patient",
+      "createdAt": "2026-07-22T16:04:43.361Z",
+      "id": 5
+    },
+    {
+      "name": "stephen ot",
+      "email": "stephen@gmail.com",
+      "phone": "0987653678",
+      "password": "Slot2@gmail",
+      "role": "patient",
+      "createdAt": "2026-07-23T12:47:00.941Z",
+      "id": 6
+    }
+  ],
+  "appointments": [],
+  "doctors": [],
+  "specializations": []
+}

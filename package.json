@@ -1,0 +1,22 @@
+{
+  "name": "cliniccare-appointment-system",
+  "version": "1.0.0",
+  "description": "Modern clinic appointment booking system with authentication",
+  "main": "index.js",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000",
+    "server": "json-server --watch db.json --port 3000"
+  },
+  "keywords": [
+    "clinic",
+    "appointment",
+    "booking",
+    "healthcare",
+    "medical"
+  ],
+  "author": "ClinicCare Team",
+  "license": "MIT",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
