@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupEventListeners() {
     // Logout button
     if (logoutBtn) {
-        logoutBtn.addEventListener('click', handleLogout');
+        logoutBtn.addEventListener('click', handleLogout);
     }
     
     // Refresh session on any user activity

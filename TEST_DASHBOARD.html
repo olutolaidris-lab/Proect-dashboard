@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Testing API Connection</h1>
+    <button onclick="testAPI()">Test API</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                // Test appointments endpoint
+                const response = await fetch('http://localhost:3000/appointments?userId=4');
+                const appointments = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h2>✅ API Working!</h2>
+                    <p><strong>Appointments found:</strong> ${appointments.length}</p>
+                    <pre>${JSON.stringify(appointments, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h2>❌ Error!</h2>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
