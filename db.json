@@ -35,27 +35,147 @@
       "phone": "+1234567893",
       "role": "patient",
       "createdAt": "2024-01-20T08:15:00.000Z"
-    },
-    {
-      "name": "Idris Olutola",
-      "email": "ymoshood868@gmail.com",
-      "phone": "1234567890",
-      "password": "olutola",
-      "role": "patient",
-      "createdAt": "2026-07-22T16:04:43.361Z",
-      "id": 5
-    },
-    {
-      "name": "stephen ot",
-      "email": "stephen@gmail.com",
-      "phone": "0987653678",
-      "password": "Slot2@gmail",
-      "role": "patient",
-      "createdAt": "2026-07-23T12:47:00.941Z",
-      "id": 6
     }
   ],
-  "appointments": [],
-  "doctors": [],
-  "specializations": []
+  "appointments": [
+    {
+      "id": 1,
+      "userId": 4,
+      "doctorId": 1,
+      "title": "General Checkup",
+      "date": "2026-07-24",
+      "time": "10:00 AM",
+      "endTime": "11:00 AM",
+      "status": "upcoming",
+      "type": "consultation",
+      "createdAt": "2026-07-20T08:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 4,
+      "doctorId": 2,
+      "title": "Dental Consultation",
+      "date": "2026-07-26",
+      "time": "2:30 PM",
+      "endTime": "3:30 PM",
+      "status": "upcoming",
+      "type": "consultation",
+      "createdAt": "2026-07-21T10:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 4,
+      "doctorId": 1,
+      "title": "Follow-up Appointment",
+      "date": "2026-07-15",
+      "time": "9:00 AM",
+      "endTime": "9:30 AM",
+      "status": "completed",
+      "type": "follow-up",
+      "createdAt": "2026-07-10T14:20:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "doctorId": 3,
+      "title": "Blood Test",
+      "date": "2026-07-18",
+      "time": "11:00 AM",
+      "endTime": "11:30 AM",
+      "status": "completed",
+      "type": "lab-test",
+      "createdAt": "2026-07-12T09:45:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 4,
+      "doctorId": 2,
+      "title": "Eye Examination",
+      "date": "2026-07-20",
+      "time": "3:00 PM",
+      "endTime": "4:00 PM",
+      "status": "completed",
+      "type": "examination",
+      "createdAt": "2026-07-16T11:30:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 4,
+      "doctorId": 1,
+      "title": "Vaccination",
+      "date": "2026-07-28",
+      "time": "1:00 PM",
+      "endTime": "1:30 PM",
+      "status": "pending",
+      "type": "vaccination",
+      "createdAt": "2026-07-22T13:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "doctorId": 3,
+      "title": "X-Ray Scan",
+      "date": "2026-07-10",
+      "time": "4:00 PM",
+      "endTime": "4:30 PM",
+      "status": "cancelled",
+      "type": "imaging",
+      "createdAt": "2026-07-08T15:20:00.000Z"
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Sarah Johnson",
+      "specialization": "General Physician",
+      "email": "sarah.johnson@cliniccare.com",
+      "phone": "+1234567894",
+      "hospital": "Hasan Sadikin Hospital",
+      "experience": "15 years",
+      "rating": 4.8,
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "Dr. Michael Chen",
+      "specialization": "Dentist",
+      "email": "michael.chen@cliniccare.com",
+      "phone": "+1234567895",
+      "hospital": "Hasan Sadikin Hospital",
+      "experience": "10 years",
+      "rating": 4.9,
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "Dr. Emily Rodriguez",
+      "specialization": "Cardiologist",
+      "email": "emily.rodriguez@cliniccare.com",
+      "phone": "+1234567896",
+      "hospital": "Hasan Sadikin Hospital",
+      "experience": "12 years",
+      "rating": 4.7,
+      "available": true
+    }
+  ],
+  "specializations": [
+    {
+      "id": 1,
+      "name": "General Physician",
+      "description": "Primary care for general health concerns",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": 2,
+      "name": "Dentist",
+      "description": "Oral health and dental care",
+      "icon": "tooth"
+    },
+    {
+      "id": 3,
+      "name": "Cardiologist",
+      "description": "Heart and cardiovascular system specialist",
+      "icon": "heart"
+    }
+  ]
 }
