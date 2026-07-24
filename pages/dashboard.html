@@ -99,7 +99,29 @@
             <!-- Dashboard Grid -->
             <div class="dashboard-grid">
                 
-                <!-- Stats Cards Row -->
+                <!-- Stats Cards Row 1 -->
+                <div class="card stats-card">
+                    <div class="stats-icon purple">
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalDoctors">0</h3>
+                        <p>Total Doctors</p>
+                        <span class="trend up">+2 this month</span>
+                    </div>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="stats-icon teal">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalPatients">0</h3>
+                        <p>Total Patients</p>
+                        <span class="trend up">+5 this week</span>
+                    </div>
+                </div>
+                
                 <div class="card stats-card">
                     <div class="stats-icon blue">
                         <i class="bi bi-calendar-check"></i>
@@ -122,14 +144,26 @@
                     </div>
                 </div>
                 
+                <!-- Stats Cards Row 2 -->
                 <div class="card stats-card">
                     <div class="stats-icon orange">
                         <i class="bi bi-clock"></i>
                     </div>
                     <div class="stats-info">
+                        <h3 id="upcomingAppointments">0</h3>
+                        <p>Upcoming</p>
+                        <span class="trend neutral">This week</span>
+                    </div>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="stats-icon yellow">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div class="stats-info">
                         <h3 id="pendingAppointments">0</h3>
                         <p>Pending</p>
-                        <span class="trend down">-2.1%</span>
+                        <span class="trend neutral">Awaiting</span>
                     </div>
                 </div>
                 
@@ -141,6 +175,53 @@
                         <h3 id="cancelledAppointments">0</h3>
                         <p>Cancelled</p>
                         <span class="trend down">-1.5%</span>
+                    </div>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="stats-icon indigo">
+                        <i class="bi bi-calendar-week"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="todayAppointments">0</h3>
+                        <p>Today's Appointments</p>
+                        <span class="trend neutral">Active</span>
+                    </div>
+                </div>
+                
+                <!-- Recent Appointments Table -->
+                <div class="card card-full">
+                    <div class="card-header-flex">
+                        <h3><i class="bi bi-table"></i> Recent Appointments</h3>
+                        <button class="btn-link" onclick="loadRecentAppointmentsTable()">
+                            <i class="bi bi-arrow-clockwise"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="appointments-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">Loading appointments...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 

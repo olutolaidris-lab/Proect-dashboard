@@ -1,5 +1,5 @@
 /**
- * ClinicCare - Dashboard Page JavaScript (Sidebar Layout)
+ * ClinicCare - Dashboard Page JavaScript (Enhanced Version)
  * Handles dashboard data display and user interactions
  */
 
@@ -14,10 +14,14 @@ const sidebarAvatarElement = document.getElementById('sidebarAvatar');
 const logoutBtn = document.getElementById('logoutBtn');
 
 // Stats elements
+const totalDoctorsElement = document.getElementById('totalDoctors');
+const totalPatientsElement = document.getElementById('totalPatients');
 const totalAppointmentsElement = document.getElementById('totalAppointments');
 const completedAppointmentsElement = document.getElementById('completedAppointments');
+const upcomingAppointmentsElement = document.getElementById('upcomingAppointments');
 const pendingAppointmentsElement = document.getElementById('pendingAppointments');
 const cancelledAppointmentsElement = document.getElementById('cancelledAppointments');
+const todayAppointmentsElement = document.getElementById('todayAppointments');
 
 // ===================================
 // Configuration
@@ -42,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loadDashboardStats();
         loadUpcomingAppointments();
         loadRecentActivity();
+        loadRecentAppointmentsTable();
     } else {
         // If no user found, redirect to login
         window.location.href = 'login.html';
@@ -61,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupEventListeners() {
     // Logout button
     if (logoutBtn) {
-        logoutBtn.addEventListener('click', handleLogout);
+        logoutBtn.addEventListener('click', handleLogout');
     }
     
     // Refresh session on any user activity
@@ -146,30 +151,55 @@ async function loadDashboardStats() {
         const user = getCurrentUser();
         if (!user) return;
         
-        // Fetch user's appointments from API
-        const response = await fetch(`${API_URL}/appointments?userId=${user.id}`);
+        // Fetch all data in parallel
+        const [appointmentsResponse, doctorsResponse, usersResponse] = await Promise.all([
+            fetch(`${API_URL}/appointments?userId=${user.id}`),
+            fetch(`${API_URL}/doctors`),
+            fetch(`${API_URL}/users?role=patient`)
+        ]);
         
-        if (!response.ok) {
-            throw new Error('Failed to fetch appointments');
+        if (!appointmentsResponse.ok || !doctorsResponse.ok || !usersResponse.ok) {
+            throw new Error('Failed to fetch data');
         }
         
-        const appointments = await response.json();
+        const appointments = await appointmentsResponse.json();
+        const doctors = await doctorsResponse.json();
+        const patients = await usersResponse.json();
+        
+        // Get today's date
+        const today = new Date().toISOString().split('T')[0];
         
         // Calculate statistics
         const stats = {
+            totalDoctors: doctors.length,
+            totalPatients: patients.length,
             total: appointments.length,
             completed: appointments.filter(apt => apt.status === 'completed').length,
+            upcoming: appointments.filter(apt => apt.status === 'upcoming').length,
             pending: appointments.filter(apt => apt.status === 'pending').length,
-            cancelled: appointments.filter(apt => apt.status === 'cancelled').length
+            cancelled: appointments.filter(apt => apt.status === 'cancelled').length,
+            today: appointments.filter(apt => apt.date === today).length
         };
         
         // Animate counters
+        if (totalDoctorsElement) {
+            animateCounter(totalDoctorsElement, 0, stats.totalDoctors, 1000);
+        }
+        
+        if (totalPatientsElement) {
+            animateCounter(totalPatientsElement, 0, stats.totalPatients, 1000);
+        }
+        
         if (totalAppointmentsElement) {
             animateCounter(totalAppointmentsElement, 0, stats.total, 1000);
         }
         
         if (completedAppointmentsElement) {
             animateCounter(completedAppointmentsElement, 0, stats.completed, 1000);
+        }
+        
+        if (upcomingAppointmentsElement) {
+            animateCounter(upcomingAppointmentsElement, 0, stats.upcoming, 1000);
         }
         
         if (pendingAppointmentsElement) {
@@ -180,9 +210,12 @@ async function loadDashboardStats() {
             animateCounter(cancelledAppointmentsElement, 0, stats.cancelled, 1000);
         }
         
+        if (todayAppointmentsElement) {
+            animateCounter(todayAppointmentsElement, 0, stats.today, 1000);
+        }
+        
     } catch (error) {
         console.error('Error loading dashboard stats:', error);
-        // Show fallback data if API fails
         showNotification('Unable to load statistics. Please check if the server is running.', 'warning');
     }
 }
@@ -318,6 +351,159 @@ async function loadRecentActivity() {
     }
 }
 
+// ===================================
+// Recent Appointments Table
+// ===================================
+
+/**
+ * Load recent appointments table
+ */
+async function loadRecentAppointmentsTable() {
+    try {
+        const user = getCurrentUser();
+        if (!user) return;
+        
+        // Fetch appointments, doctors, and user data
+        const [appointmentsResponse, doctorsResponse, usersResponse] = await Promise.all([
+            fetch(`${API_URL}/appointments?userId=${user.id}&_sort=date&_order=desc&_limit=10`),
+            fetch(`${API_URL}/doctors`),
+            fetch(`${API_URL}/users`)
+        ]);
+        
+        const appointments = await appointmentsResponse.json();
+        const doctors = await doctorsResponse.json();
+        const users = await usersResponse.json();
+        
+        const tableBody = document.getElementById('appointmentsTableBody');
+        if (!tableBody) return;
+        
+        // Clear loading state
+        tableBody.innerHTML = '';
+        
+        if (appointments.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <div class="empty-state-table">
+                            <i class="bi bi-calendar-x"></i>
+                            <p>No appointments found</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        
+        // Display appointments
+        appointments.forEach(appointment => {
+            const doctor = doctors.find(d => d.id === appointment.doctorId);
+            const patient = users.find(u => u.id === appointment.userId);
+            
+            const row = `
+                <tr>
+                    <td>#${appointment.id}</td>
+                    <td>${patient ? patient.name : 'Unknown'}</td>
+                    <td>${doctor ? doctor.name : 'Unknown'}</td>
+                    <td>${appointment.type || 'General'}</td>
+                    <td>${formatDate(appointment.date)}</td>
+                    <td>${appointment.time}</td>
+                    <td><span class="status-badge ${appointment.status}">${appointment.status}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn view" onclick="viewAppointment(${appointment.id})" title="View">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="action-btn edit" onclick="editAppointment(${appointment.id})" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteAppointment(${appointment.id})" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            
+            tableBody.innerHTML += row;
+        });
+        
+    } catch (error) {
+        console.error('Error loading appointments table:', error);
+        const tableBody = document.getElementById('appointmentsTableBody');
+        if (tableBody) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center text-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Error loading appointments. Please check if server is running.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+}
+
+// ===================================
+// Table Action Functions
+// ===================================
+
+/**
+ * View appointment details
+ */
+function viewAppointment(id) {
+    showNotification(`Viewing appointment #${id}. Full view coming soon!`, 'info');
+}
+
+/**
+ * Edit appointment
+ */
+function editAppointment(id) {
+    showNotification(`Edit appointment #${id}. Edit form coming soon!`, 'info');
+}
+
+/**
+ * Delete appointment
+ */
+async function deleteAppointment(id) {
+    if (!confirm('Are you sure you want to delete this appointment?')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`${API_URL}/appointments/${id}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            showNotification('Appointment deleted successfully!', 'success');
+            // Reload table and stats
+            loadRecentAppointmentsTable();
+            loadDashboardStats();
+        } else {
+            throw new Error('Failed to delete');
+        }
+    } catch (error) {
+        console.error('Error deleting appointment:', error);
+        showNotification('Failed to delete appointment. Please try again.', 'error');
+    }
+}
+
+// ===================================
+// Utility Functions
+// ===================================
+
+/**
+ * Format date for display
+ */
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
 /**
  * Get relative time string
  * @param {string} dateString - ISO date string
@@ -343,10 +529,6 @@ function getRelativeTime(dateString) {
         return past.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 }
-
-// ===================================
-// Utility Functions
-// ===================================
 
 /**
  * Show notification
@@ -403,6 +585,7 @@ document.addEventListener('visibilitychange', () => {
             loadDashboardStats();
             loadUpcomingAppointments();
             loadRecentActivity();
+            loadRecentAppointmentsTable();
         }
     }
 });
