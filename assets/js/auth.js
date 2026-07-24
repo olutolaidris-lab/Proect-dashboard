@@ -10,8 +10,8 @@ const AUTH_STORAGE_KEY = 'cliniccare_user';
 const AUTH_TOKEN_KEY = 'cliniccare_auth_token';
 const AUTH_TIMESTAMP_KEY = 'cliniccare_auth_timestamp';
 
-// Session timeout: 24 hours (in milliseconds)
-const SESSION_TIMEOUT = 24 * 60 * 60 * 1000;
+// Session timeout: 7 days (in milliseconds) - plenty of time for development
+const SESSION_TIMEOUT = 7 * 24 * 60 * 60 * 1000;
 
 // ===================================
 // Authentication Functions

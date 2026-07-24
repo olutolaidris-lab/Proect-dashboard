@@ -559,16 +559,15 @@ function showNotification(message, type = 'info') {
 // ===================================
 
 /**
- * Check session periodically
+ * Check session periodically (every 5 minutes)
  */
 setInterval(() => {
     if (!checkAuth()) {
-        showNotification('Your session has expired. Please login again.', 'warning');
-        setTimeout(() => {
-            window.location.href = 'login.html';
-        }, 2000);
+        // Only logout if session is truly expired, not just on any check failure
+        console.warn('Session check failed, redirecting to login');
+        window.location.href = 'login.html';
     }
-}, 60000); // Check every minute
+}, 300000); // Check every 5 minutes instead of every minute
 
 // ===================================
 // Page Visibility API

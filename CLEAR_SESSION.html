@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Session - ClinicCare</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-clear {
+            background: #f56565;
+            color: white;
+        }
+        .btn-clear:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+        .btn-login {
+            background: #48bb78;
+            color: white;
+        }
+        .btn-login:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .status.success {
+            background: #c6f6d5;
+            color: #22543d;
+            display: block;
+        }
+        .status.info {
+            background: #bee3f8;
+            color: #2c5282;
+            display: block;
+        }
+        .info-box {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .info-box h3 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+        .info-box ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 5px 0;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Clear Session</h1>
+        <p>If you're having session timeout issues, clear your session here.</p>
+        
+        <div id="status" class="status"></div>
+        
+        <button class="btn btn-clear" onclick="clearSession()">🗑️ Clear Session</button>
+        <button class="btn btn-login" onclick="goToLogin()">🔐 Go to Login</button>
+        
+        <div class="info-box">
+            <h3>What this does:</h3>
+            <ul>
+                <li>✅ Clears all saved authentication data</li>
+                <li>✅ Removes session tokens</li>
+                <li>✅ Fixes "session expired" issues</li>
+                <li>✅ Gives you a fresh start</li>
+            </ul>
+            <p><strong>After clearing, login again with:</strong></p>
+            <p>📧 idrisolutola@gmail.com<br>🔑 123456</p>
+        </div>
+    </div>
+
+    <script>
+        function clearSession() {
+            // Clear all ClinicCare related localStorage items
+            localStorage.removeItem('cliniccare_user');
+            localStorage.removeItem('cliniccare_auth_token');
+            localStorage.removeItem('cliniccare_auth_timestamp');
+            
+            // Also clear any other potential keys
+            const keys = Object.keys(localStorage);
+            keys.forEach(key => {
+                if (key.includes('cliniccare') || key.includes('clinic')) {
+                    localStorage.removeItem(key);
+                }
+            });
+            
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = 'status success';
+            statusDiv.innerHTML = '✅ Session cleared successfully! You can now login again.';
+            
+            console.log('✅ All session data cleared');
+        }
+        
+        function goToLogin() {
+            window.location.href = 'pages/login.html';
+        }
+        
+        // Show current session status on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('cliniccare_user');
+            const token = localStorage.getItem('cliniccare_auth_token');
+            const timestamp = localStorage.getItem('cliniccare_auth_timestamp');
+            
+            const statusDiv = document.getElementById('status');
+            
+            if (user || token || timestamp) {
+                statusDiv.className = 'status info';
+                statusDiv.innerHTML = '⚠️ Session data found. Click "Clear Session" to remove it.';
+            } else {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ No session data found. You can login fresh!';
+            }
+        });
+    </script>
+</body>
+</html>
