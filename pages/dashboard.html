@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ClinicCare</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <link rel="stylesheet" href="../css/dashboard-admin.css">
+</head>
+<body>
+
+<!-- Mobile menu button (visible on small screens) -->
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+    <i class="bi bi-list"></i>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="bi bi-hospital-fill"></i>
+            <span>ClinicCare</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+        </a>
+        <a href="../index.html" class="nav-item">
+            <i class="bi bi-calendar2-check"></i><span>Appointments</span>
+        </a>
+        <a href="../index.html" class="nav-item">
+            <i class="bi bi-plus-square"></i><span>Book Appointment</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="bi bi-people"></i><span>Patients</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="bi bi-hospital"></i><span>Doctors</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="bi bi-file-medical"></i><span>Medical Records</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="bi bi-gear"></i><span>Settings</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-profile-card">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">User</div>
+                <div class="user-role">Admin</div>
+            </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Logout</span>
+        </button>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1>Good day, <span id="userFirstName">User</span> 👋</h1>
+        </div>
+        <div class="header-right">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <button class="icon-btn" aria-label="Notifications">
+                <i class="bi bi-bell"></i>
+                <span class="badge">3</span>
+            </button>
+            <button class="icon-btn" aria-label="Messages">
+                <i class="bi bi-chat-dots"></i>
+                <span class="badge">2</span>
+            </button>
+            <a href="../index.html" class="btn-primary" title="Go to Appointments">
+                <i class="bi bi-plus-lg"></i> New Appointment
+            </a>
+        </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-value" id="totalPatients">—</div>
+            <div class="stat-trend up">+12% this month</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Today's Appointments</div>
+            <div class="stat-value" id="todayAppointments">—</div>
+            <div class="stat-trend up">Updated live</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Doctors</div>
+            <div class="stat-value" id="totalDoctors">—</div>
+            <div class="stat-trend neutral">All available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Revenue</div>
+            <div class="stat-value" id="revenue">—</div>
+            <div class="stat-trend up">+23% this month</div>
+        </div>
+    </div>
+
+    <!-- Row 2: Today's Schedule + Activities -->
+    <div class="row-2">
+        <div class="schedule-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Today's Appointment Schedule</h3>
+                    <a href="../index.html" class="btn-link">View All</a>
+                </div>
+                <div class="card-body" style="padding:0">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody">
+                            <tr><td colspan="5" class="loading">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="activities-section">
+            <div class="card">
+                <div class="card-header"><h3>Today's Activities</h3></div>
+                <div class="card-body">
+                    <div class="activities-list">
+                        <div class="activity-item">
+                            <div class="activity-icon blue"><i class="bi bi-person-plus"></i></div>
+                            <div class="activity-content">
+                                <div class="activity-title">New Patient Registered</div>
+                                <div class="activity-time">5 mins ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon green"><i class="bi bi-check-circle"></i></div>
+                            <div class="activity-content">
+                                <div class="activity-title">Appointment Confirmed</div>
+                                <div class="activity-time">15 mins ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon purple"><i class="bi bi-hospital"></i></div>
+                            <div class="activity-content">
+                                <div class="activity-title">Doctor Checked In</div>
+                                <div class="activity-time">30 mins ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon orange"><i class="bi bi-file-earmark-medical"></i></div>
+                            <div class="activity-content">
+                                <div class="activity-title">Lab Result Uploaded</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Chart + Doctor Availability -->
+    <div class="row-3">
+        <div class="chart-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Patient Statistics</h3>
+                    <select class="select-period" aria-label="Period">
+                        <option>Monthly Patients</option>
+                        <option>Weekly Patients</option>
+                        <option>Daily Patients</option>
+                    </select>
+                </div>
+                <div class="card-body" style="height:260px">
+                    <canvas id="patientsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctors-section">
+            <div class="card">
+                <div class="card-header"><h3>Doctor Availability</h3></div>
+                <div class="card-body">
+                    <div class="doctors-list" id="doctorsList">
+                        <div class="loading">Loading…</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 4: Recent Patients + Quick Actions -->
+    <div class="row-4">
+        <div class="patients-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Patients</h3>
+                    <a href="../index.html" class="btn-link">View All</a>
+                </div>
+                <div class="card-body" style="padding:0">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody">
+                            <tr><td colspan="5" class="loading">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <div class="card">
+                <div class="card-header"><h3>Quick Actions</h3></div>
+                <div class="card-body">
+                    <div class="quick-actions">
+                        <a href="../index.html" class="action-btn">
+                            <i class="bi bi-calendar-plus"></i>
+                            <span>Book Appointment</span>
+                        </a>
+                        <a href="../index.html" class="action-btn">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>View All Appointments</span>
+                        </a>
+                        <button class="action-btn">
+                            <i class="bi bi-person-plus"></i>
+                            <span>Add Patient</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Generate Report</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="../js/auth.js"></script>
+<script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

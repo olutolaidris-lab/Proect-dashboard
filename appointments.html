@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments Management &middot; ClinicCare</title>
+  <meta name="description" content="Manage clinic appointments: search, filter, update status, and delete." />
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --brand: #2563eb;
+      --brand-dark: #1e40af;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --surface: #f8fafc;
+      --line: #e2e8f0;
+    }
+
+    body {
+      background: var(--surface);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .navbar-brand { font-weight: 700; letter-spacing: -0.02em; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--brand); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .page-title { font-weight: 700; letter-spacing: -0.02em; }
+
+    /* Stat cards */
+    .stat-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .stat-card .label { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .stat-card .value { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .table > :not(caption) > * > * { padding: .85rem 1rem; }
+    thead th {
+      font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+      color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line);
+    }
+    tbody td { vertical-align: middle; }
+
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #e0e7ff; color: var(--brand-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .8rem;
+    }
+
+    .pill {
+      font-size: .72rem; font-weight: 700; padding: .28rem .6rem;
+      border-radius: 999px; display: inline-flex; align-items: center; gap: .3rem;
+    }
+    .pill-confirmed { background: #dcfce7; color: #15803d; }
+    .pill-pending   { background: #fef9c3; color: #a16207; }
+    .pill-cancelled { background: #fee2e2; color: #b91c1c; }
+    .pill-completed { background: #dbeafe; color: #1d4ed8; }
+
+    .btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+    .icon-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); }
+    .icon-btn:hover { color: var(--brand); border-color: var(--brand); }
+
+    .empty-state { color: var(--muted); }
+
+    footer { color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <!-- Top nav -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-badge"><i class="bi bi-plus-lg"></i></span>
+        ClinicCare
+      </a>
+      <div class="ms-auto d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="./book-appointment.html">
+          <i class="bi bi-calendar-plus me-1"></i> Book Appointment
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <h1 class="page-title h3 mb-1">Appointments Management</h1>
+        <p class="text-secondary mb-0">Manage appointments easily &mdash; search, filter and update statuses.</p>
+      </div>
+      <a href="./book-appointment.html" class="btn btn-brand">
+        <i class="bi bi-plus-lg me-1"></i> Book Appointment
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4" id="statsRow">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-3 h-100 d-flex align-items-center justify-content-between">
+          <div>
+            <div class="label">Today's Appointments</div>
+            <div class="value" id="statToday">0</div>
+          </div>
+          <span class="stat-icon" style="background:#dbeafe;color:#1d4ed8;"><i class="bi bi-calendar-day"></i></span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-3 h-100 d-flex align-items-center justify-content-between">
+          <div>
+            <div class="label">Confirmed</div>
+            <div class="value" id="statConfirmed">0</div>
+          </div>
+          <span class="stat-icon" style="background:#dcfce7;color:#15803d;"><i class="bi bi-check2-circle"></i></span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-3 h-100 d-flex align-items-center justify-content-between">
+          <div>
+            <div class="label">Pending</div>
+            <div class="value" id="statPending">0</div>
+          </div>
+          <span class="stat-icon" style="background:#fef9c3;color:#a16207;"><i class="bi bi-hourglass-split"></i></span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-3 h-100 d-flex align-items-center justify-content-between">
+          <div>
+            <div class="label">Total</div>
+            <div class="value" id="statTotal">0</div>
+          </div>
+          <span class="stat-icon" style="background:#ede9fe;color:#6d28d9;"><i class="bi bi-clipboard2-pulse"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table panel -->
+    <div class="panel">
+      <!-- Toolbar -->
+      <div class="p-3 border-bottom">
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-md-5">
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+              <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search patient or doctor..." />
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <select id="statusFilter" class="form-select">
+              <option value="all">All statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <select id="sortSelect" class="form-select">
+              <option value="date-asc">Date (earliest)</option>
+              <option value="date-desc">Date (latest)</option>
+              <option value="patient-asc">Patient (A-Z)</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-1 d-grid">
+            <button id="resetBtn" class="btn icon-btn" title="Reset filters"><i class="bi bi-arrow-counterclockwise"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="apptTableBody"><!-- rows injected --></tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state text-center py-5 d-none">
+        <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+        <p class="mb-0">No appointments match your filters.</p>
+      </div>
+
+      <!-- Footer / pagination -->
+      <div class="p-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="text-secondary small" id="resultCount">Showing 0 appointments</span>
+        <nav>
+          <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit modal -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editForm" novalidate>
+            <input type="hidden" id="editId" />
+            <div class="mb-3">
+              <label class="form-label">Patient</label>
+              <input type="text" id="editPatient" class="form-control" required />
+              <div class="invalid-feedback">Patient name is required.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Doctor</label>
+              <select id="editDoctor" class="form-select" required></select>
+            </div>
+            <div class="row g-2">
+              <div class="col-6 mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" id="editDate" class="form-control" required />
+                <div class="invalid-feedback">Pick a date.</div>
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label">Time</label>
+                <input type="time" id="editTime" class="form-control" required />
+                <div class="invalid-feedback">Pick a time.</div>
+              </div>
+            </div>
+            <div class="mb-1">
+              <label class="form-label">Status</label>
+              <select id="editStatus" class="form-select">
+                <option>Confirmed</option>
+                <option>Pending</option>
+                <option>Cancelled</option>
+                <option>Completed</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-brand" id="saveEditBtn">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Delete appointment?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">This will permanently remove the appointment for <strong id="deleteName">this patient</strong>. This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Done.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container text-center py-4">
+    Module 7 &mdash; Appointments Management &middot; In-memory demo (data resets on refresh)
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <script>
+    // ---------- In-memory data (resets on refresh) ----------
+    const DOCTORS = [
+      { id: "d1", name: "Dr. A. Mensah",  specialty: "General Physician" },
+      { id: "d2", name: "Dr. B. Adamu",   specialty: "Pediatrics" },
+      { id: "d3", name: "Dr. E. Okonkwo", specialty: "Cardiology" },
+      { id: "d4", name: "Dr. C. Bello",   specialty: "Dentistry" },
+      { id: "d5", name: "Dr. F. Nwosu",   specialty: "Gynecology" },
+    ];
+
+    let appointments = [
+      { id: 1, patient: "John Doe",      doctorId: "d1", date: "2026-07-22", time: "10:30", status: "Confirmed", reason: "General Consultation" },
+      { id: 2, patient: "Mary Okafor",   doctorId: "d2", date: "2026-07-22", time: "11:15", status: "Confirmed", reason: "Pediatrics Checkup" },
+      { id: 3, patient: "Peter James",   doctorId: "d3", date: "2026-07-22", time: "14:00", status: "Pending",   reason: "Follow-up Visit" },
+      { id: 4, patient: "Chioma Ibe",    doctorId: "d1", date: "2026-07-23", time: "09:30", status: "Cancelled", reason: "General Consultation" },
+      { id: 5, patient: "Samuel Aduke",  doctorId: "d4", date: "2026-07-24", time: "13:00", status: "Completed", reason: "Dental Cleaning" },
+      { id: 6, patient: "Grace Eze",     doctorId: "d5", date: "2026-07-25", time: "15:30", status: "Pending",   reason: "Routine Checkup" },
+      { id: 7, patient: "Ahmed Sani",    doctorId: "d3", date: "2026-07-26", time: "08:45", status: "Confirmed", reason: "Cardiology Review" },
+    ];
+    let nextId = 8;
+
+    // ---------- Helpers ----------
+    const $ = (sel) => document.querySelector(sel);
+    const doctorName = (id) => (DOCTORS.find((d) => d.id === id) || {}).name || "Unknown";
+    const initials = (name) => name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+    function formatTime(t) {
+      const [h, m] = t.split(":").map(Number);
+      const ampm = h >= 12 ? "PM" : "AM";
+      const hr = h % 12 === 0 ? 12 : h % 12;
+      return `${hr}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    let toast;
+    function showToast(msg) {
+      $("#toastBody").textContent = msg;
+      toast.show();
+    }
+
+    // ---------- State ----------
+    const state = { search: "", status: "all", sort: "date-asc", page: 1, perPage: 5 };
+
+    function getFiltered() {
+      let rows = appointments.filter((a) => {
+        const matchesSearch =
+          a.patient.toLowerCase().includes(state.search) ||
+          doctorName(a.doctorId).toLowerCase().includes(state.search);
+        const matchesStatus = state.status === "all" || a.status === state.status;
+        return matchesSearch && matchesStatus;
+      });
+      rows.sort((a, b) => {
+        if (state.sort === "date-asc") return (a.date + a.time).localeCompare(b.date + b.time);
+        if (state.sort === "date-desc") return (b.date + b.time).localeCompare(a.date + a.time);
+        if (state.sort === "patient-asc") return a.patient.localeCompare(b.patient);
+        return 0;
+      });
+      return rows;
+    }
+
+    // ---------- Render ----------
+    function renderStats() {
+      const today = todayISO();
+      $("#statToday").textContent = appointments.filter((a) => a.date === today).length;
+      $("#statConfirmed").textContent = appointments.filter((a) => a.status === "Confirmed").length;
+      $("#statPending").textContent = appointments.filter((a) => a.status === "Pending").length;
+      $("#statTotal").textContent = appointments.length;
+    }
+
+    function statusPill(status) {
+      const map = {
+        Confirmed: ["pill-confirmed", "bi-check-circle-fill"],
+        Pending:   ["pill-pending", "bi-hourglass-split"],
+        Cancelled: ["pill-cancelled", "bi-x-circle-fill"],
+        Completed: ["pill-completed", "bi-check2-all"],
+      };
+      const [cls, icon] = map[status] || ["pill-pending", "bi-dot"];
+      return `<span class="pill ${cls}"><i class="bi ${icon}"></i>${status}</span>`;
+    }
+
+    function renderTable() {
+      const rows = getFiltered();
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const pageRows = rows.slice(start, start + state.perPage);
+
+      const tbody = $("#apptTableBody");
+      const empty = $("#emptyState");
+
+      if (total === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("d-none");
+      } else {
+        empty.classList.add("d-none");
+        tbody.innerHTML = pageRows
+          .map(
+            (a) => `
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="avatar">${initials(a.patient)}</span>
+                <div>
+                  <div class="fw-semibold">${a.patient}</div>
+                  <div class="text-secondary small">${a.reason || ""}</div>
+                </div>
+              </div>
+            </td>
+            <td>${doctorName(a.doctorId)}</td>
+            <td>${formatDate(a.date)}</td>
+            <td>${formatTime(a.time)}</td>
+            <td>${statusPill(a.status)}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn icon-btn" data-action="edit" data-id="${a.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+                <button class="btn icon-btn" data-action="delete" data-id="${a.id}" title="Delete"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
+          </tr>`
+          )
+          .join("");
+      }
+
+      $("#resultCount").textContent = `Showing ${total === 0 ? 0 : start + 1}-${Math.min(start + state.perPage, total)} of ${total} appointments`;
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const ul = $("#pagination");
+      if (totalPages <= 1) { ul.innerHTML = ""; return; }
+      let html = "";
+      html += `<li class="page-item ${state.page === 1 ? "disabled" : ""}"><a class="page-link" href="#" data-page="${state.page - 1}">&laquo;</a></li>`;
+      for (let p = 1; p <= totalPages; p++) {
+        html += `<li class="page-item ${p === state.page ? "active" : ""}"><a class="page-link" href="#" data-page="${p}">${p}</a></li>`;
+      }
+      html += `<li class="page-item ${state.page === totalPages ? "disabled" : ""}"><a class="page-link" href="#" data-page="${state.page + 1}">&raquo;</a></li>`;
+      ul.innerHTML = html;
+    }
+
+    function renderAll() { renderStats(); renderTable(); }
+
+    // ---------- Events ----------
+    let editModal, deleteModal, pendingDeleteId = null;
+
+    function debounce(fn, ms) {
+      let t;
+      return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+    }
+
+    function populateDoctorSelect(select) {
+      select.innerHTML = DOCTORS.map((d) => `<option value="${d.id}">${d.name} — ${d.specialty}</option>`).join("");
+    }
+
+    function openEdit(id) {
+      const a = appointments.find((x) => x.id === id);
+      if (!a) return;
+      $("#editId").value = a.id;
+      $("#editPatient").value = a.patient;
+      populateDoctorSelect($("#editDoctor"));
+      $("#editDoctor").value = a.doctorId;
+      $("#editDate").value = a.date;
+      $("#editTime").value = a.time;
+      $("#editStatus").value = a.status;
+      $("#editForm").classList.remove("was-validated");
+      editModal.show();
+    }
+
+    function saveEdit() {
+      const form = $("#editForm");
+      if (!form.checkValidity()) { form.classList.add("was-validated"); return; }
+      const id = Number($("#editId").value);
+      const a = appointments.find((x) => x.id === id);
+      if (!a) return;
+      a.patient = $("#editPatient").value.trim();
+      a.doctorId = $("#editDoctor").value;
+      a.date = $("#editDate").value;
+      a.time = $("#editTime").value;
+      a.status = $("#editStatus").value;
+      editModal.hide();
+      renderAll();
+      showToast("Appointment updated.");
+    }
+
+    function openDelete(id) {
+      const a = appointments.find((x) => x.id === id);
+      if (!a) return;
+      pendingDeleteId = id;
+      $("#deleteName").textContent = a.patient;
+      deleteModal.show();
+    }
+
+    function confirmDelete() {
+      appointments = appointments.filter((a) => a.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      deleteModal.hide();
+      renderAll();
+      showToast("Appointment deleted.");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      toast = new bootstrap.Toast($("#toast"), { delay: 2500 });
+      editModal = new bootstrap.Modal($("#editModal"));
+      deleteModal = new bootstrap.Modal($("#deleteModal"));
+
+      $("#searchInput").addEventListener("input", debounce((e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        state.page = 1;
+        renderTable();
+      }, 200));
+
+      $("#statusFilter").addEventListener("change", (e) => { state.status = e.target.value; state.page = 1; renderTable(); });
+      $("#sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderTable(); });
+      $("#resetBtn").addEventListener("click", () => {
+        state.search = ""; state.status = "all"; state.sort = "date-asc"; state.page = 1;
+        $("#searchInput").value = ""; $("#statusFilter").value = "all"; $("#sortSelect").value = "date-asc";
+        renderTable();
+      });
+
+      $("#apptTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        if (btn.dataset.action === "edit") openEdit(id);
+        if (btn.dataset.action === "delete") openDelete(id);
+      });
+
+      $("#pagination").addEventListener("click", (e) => {
+        e.preventDefault();
+        const link = e.target.closest("a[data-page]");
+        if (!link) return;
+        const p = Number(link.dataset.page);
+        if (p >= 1) { state.page = p; renderTable(); }
+      });
+
+      $("#saveEditBtn").addEventListener("click", saveEdit);
+      $("#confirmDeleteBtn").addEventListener("click", confirmDelete);
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>

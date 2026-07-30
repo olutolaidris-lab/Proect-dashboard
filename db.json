@@ -1,0 +1,190 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@gmail.com",
+      "password": "123456",
+      "phone": "+1234567890",
+      "role": "patient",
+      "createdAt": "2024-01-15T10:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@gmail.com",
+      "password": "password123",
+      "phone": "+1234567891",
+      "role": "patient",
+      "createdAt": "2024-01-16T14:20:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Dr. Michael Brown",
+      "email": "doctor@cliniccare.com",
+      "password": "doctor123",
+      "phone": "+1234567892",
+      "role": "doctor",
+      "createdAt": "2024-01-10T09:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Idris Olutola",
+      "email": "idrisolutola@gmail.com",
+      "password": "123456",
+      "phone": "+1234567893",
+      "role": "patient",
+      "createdAt": "2024-01-20T08:15:00.000Z"
+    },
+    {
+      "name": "Taiwo Habeeb",
+      "email": "taiwohabeeb2000@gmail.com",
+      "phone": "09134011083",
+      "password": "123457",
+      "role": "patient",
+      "createdAt": "2026-07-30T13:21:42.575Z",
+      "id": 5
+    }
+  ],
+  "doctors": [
+    {
+      "id": "d1",
+      "name": "Dr. A. Mensah",
+      "specialty": "General Physician",
+      "location": "Main Clinic",
+      "rating": 4.9,
+      "reviews": 120,
+      "fee": 50
+    },
+    {
+      "id": "d2",
+      "name": "Dr. B. Adamu",
+      "specialty": "Pediatrics",
+      "location": "Kids Wing",
+      "rating": 4.8,
+      "reviews": 98,
+      "fee": 60
+    },
+    {
+      "id": "d3",
+      "name": "Dr. E. Okonkwo",
+      "specialty": "Cardiology",
+      "location": "Heart Center",
+      "rating": 4.7,
+      "reviews": 76,
+      "fee": 90
+    },
+    {
+      "id": "d4",
+      "name": "Dr. Blessing Okoro",
+      "specialty": "Dermatology",
+      "location": "Skin Clinic",
+      "rating": 4.6,
+      "reviews": 54,
+      "fee": 70
+    },
+    {
+      "id": "d5",
+      "name": "Dr. Amaka Nwosu",
+      "specialty": "Gynecology",
+      "location": "Women's Health",
+      "rating": 4.8,
+      "reviews": 88,
+      "fee": 80
+    }
+  ],
+  "specialties": [
+    {
+      "id": "s1",
+      "name": "General Physician"
+    },
+    {
+      "id": "s2",
+      "name": "Pediatrics"
+    },
+    {
+      "id": "s3",
+      "name": "Cardiology"
+    },
+    {
+      "id": "s4",
+      "name": "Dermatology"
+    },
+    {
+      "id": "s5",
+      "name": "Gynecology"
+    },
+    {
+      "id": "s6",
+      "name": "Dentistry"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "a1",
+      "patient": "John Doe",
+      "userId": 1,
+      "doctorId": "d1",
+      "doctor": "Dr. A. Mensah",
+      "date": "2026-07-24",
+      "time": "10:30",
+      "reason": "General Consultation",
+      "status": "Confirmed"
+    },
+    {
+      "id": "a2",
+      "patient": "Mary Okafor",
+      "userId": 2,
+      "doctorId": "d2",
+      "doctor": "Dr. B. Adamu",
+      "date": "2026-07-24",
+      "time": "11:15",
+      "reason": "Pediatrics Checkup",
+      "status": "Confirmed"
+    },
+    {
+      "id": "a3",
+      "patient": "Peter James",
+      "userId": 1,
+      "doctorId": "d3",
+      "doctor": "Dr. E. Okonkwo",
+      "date": "2026-07-25",
+      "time": "14:00",
+      "reason": "Follow-up Visit",
+      "status": "Pending"
+    },
+    {
+      "id": "a4",
+      "patient": "Chioma Ibe",
+      "userId": 4,
+      "doctorId": "d1",
+      "doctor": "Dr. A. Mensah",
+      "date": "2026-07-26",
+      "time": "09:30",
+      "reason": "General Consultation",
+      "status": "Cancelled"
+    },
+    {
+      "id": "a5",
+      "patient": "Samuel Eze",
+      "userId": 2,
+      "doctorId": "d5",
+      "doctor": "Dr. Amaka Nwosu",
+      "date": "2026-07-27",
+      "time": "13:00",
+      "reason": "Routine Screening",
+      "status": "Confirmed"
+    },
+    {
+      "id": "a6",
+      "patient": "Grace Bello",
+      "userId": 1,
+      "doctorId": "d4",
+      "doctor": "Dr. Blessing Okoro",
+      "date": "2026-07-28",
+      "time": "15:45",
+      "reason": "Skin Consultation",
+      "status": "Pending"
+    }
+  ]
+}
