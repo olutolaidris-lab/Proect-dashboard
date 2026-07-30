@@ -43,12 +43,6 @@ const USERS_ENDPOINT = `${API_URL}/users`;
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if user is already logged in
-    if (checkAuth()) {
-        window.location.href = 'dashboard.html';
-        return;
-    }
-    
     // Add event listeners
     initEventListeners();
 });
@@ -473,12 +467,3 @@ function setLoadingState(isLoading) {
 // ===================================
 // Utility Functions
 // ===================================
-
-/**
- * Prevent access to register page if user is already logged in
- */
-window.addEventListener('load', () => {
-    if (checkAuth()) {
-        window.location.href = 'dashboard.html';
-    }
-});

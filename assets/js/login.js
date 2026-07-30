@@ -32,12 +32,6 @@ const USERS_ENDPOINT = `${API_URL}/users`;
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if user is already logged in
-    if (checkAuth()) {
-        window.location.href = 'dashboard.html';
-        return;
-    }
-    
     // Load remembered email if exists
     loadRememberedEmail();
     
@@ -337,12 +331,3 @@ function setLoadingState(isLoading) {
 // ===================================
 // Utility Functions
 // ===================================
-
-/**
- * Prevent access to login page if user is already logged in
- */
-window.addEventListener('load', () => {
-    if (checkAuth()) {
-        window.location.href = 'dashboard.html';
-    }
-});

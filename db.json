@@ -121,6 +121,66 @@
       "status": "cancelled",
       "type": "imaging",
       "createdAt": "2026-07-08T15:20:00.000Z"
+    },
+    {
+      "id": 8,
+      "userId": 1,
+      "doctorId": 1,
+      "title": "General Checkup",
+      "date": "2026-07-29",
+      "time": "09:00",
+      "endTime": "09:30",
+      "status": "pending",
+      "type": "consultation",
+      "createdAt": "2026-07-25T08:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "userId": 2,
+      "doctorId": 2,
+      "title": "Dental Cleaning",
+      "date": "2026-07-29",
+      "time": "09:30",
+      "endTime": "10:00",
+      "status": "completed",
+      "type": "consultation",
+      "createdAt": "2026-07-25T09:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "userId": 4,
+      "doctorId": 3,
+      "title": "Heart Checkup",
+      "date": "2026-07-29",
+      "time": "10:30",
+      "endTime": "11:30",
+      "status": "pending",
+      "type": "examination",
+      "createdAt": "2026-07-26T10:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "userId": 1,
+      "doctorId": 1,
+      "title": "Follow-up Visit",
+      "date": "2026-07-29",
+      "time": "14:00",
+      "endTime": "14:30",
+      "status": "pending",
+      "type": "follow-up",
+      "createdAt": "2026-07-27T11:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "userId": 2,
+      "doctorId": 3,
+      "title": "Blood Pressure Test",
+      "date": "2026-07-29",
+      "time": "15:30",
+      "endTime": "16:00",
+      "status": "pending",
+      "type": "lab-test",
+      "createdAt": "2026-07-27T12:00:00.000Z"
     }
   ],
   "doctors": [
